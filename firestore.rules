@@ -1,0 +1,172 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Zero-trust default deny catch-all
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isValidId(id) {
+      return id is string &&
+        id.size() >= 1 &&
+        id.size() <= 128 &&
+        id.matches('^[a-zA-Z0-9_-]+$');
+    }
+
+    function isAdmin() {
+      return isSignedIn() && (
+        exists(/databases/$(database)/documents/admins/$(request.auth.uid)) ||
+        (
+          request.auth.token.email == 'dantuitoek@gmail.com' &&
+          request.auth.token.email_verified == true
+        )
+      );
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function isOptStr(data, key, maxLen) {
+      return !(key in data) || (data[key] is string && data[key].size() <= maxLen);
+    }
+
+    function isValidStatus(status) {
+      return status in [
+        'Pending Survey',
+        'Scheduled',
+        'Quoted',
+        'Dispatched',
+        'In Progress',
+        'Completed',
+        'Cancelled'
+      ];
+    }
+
+    function isValidServiceRequest(data) {
+      return data.userId is string && data.userId.size() >= 1 && data.userId.size() <= 128 &&
+        data.clientEmail is string && data.clientEmail.size() >= 3 && data.clientEmail.size() <= 200 &&
+        data.orderRef is string && data.orderRef.size() >= 5 && data.orderRef.size() <= 40 &&
+        data.clientName is string && data.clientName.size() >= 1 && data.clientName.size() <= 120 &&
+        data.clientPhone is string && data.clientPhone.size() >= 6 && data.clientPhone.size() <= 30 &&
+        data.siteLocation is string && data.siteLocation.size() >= 2 && data.siteLocation.size() <= 240 &&
+        data.regionTierId is string && data.regionTierId.size() >= 1 && data.regionTierId.size() <= 40 &&
+        data.regionLabel is string && data.regionLabel.size() >= 1 && data.regionLabel.size() <= 80 &&
+        data.distanceKm is int && data.distanceKm >= 0 && data.distanceKm <= 1000 &&
+        isOptStr(data, 'serviceId', 80) &&
+        isOptStr(data, 'serviceTitle', 180) &&
+        data.callOutFeeKes is int && data.callOutFeeKes >= 0 && data.callOutFeeKes <= 10000000 &&
+        data.mileageFeeKes is int && data.mileageFeeKes >= 0 && data.mileageFeeKes <= 10000000 &&
+        data.labourFeeKes is int && data.labourFeeKes >= 0 && data.labourFeeKes <= 50000000 &&
+        data.partsSubtotalKes is int && data.partsSubtotalKes >= 0 && data.partsSubtotalKes <= 100000000 &&
+        data.grandTotalKes is int && data.grandTotalKes >= 0 && data.grandTotalKes <= 150000000 &&
+        data.itemCount is int && data.itemCount >= 0 && data.itemCount <= 10000 &&
+        data.itemsSummary is string && data.itemsSummary.size() <= 1200 &&
+        data.faultNotes is string && data.faultNotes.size() <= 1500 &&
+        isValidStatus(data.status) &&
+        data.clientFollowUp is string && data.clientFollowUp.size() <= 1000 &&
+        data.adminResponse is string && data.adminResponse.size() <= 1500 &&
+        data.technicianName is string && data.technicianName.size() <= 120 &&
+        data.scheduledWindow is string && data.scheduledWindow.size() <= 120 &&
+        data.confirmedTotalKes is int && data.confirmedTotalKes >= 0 && data.confirmedTotalKes <= 150000000 &&
+        data.createdAt is timestamp && data.createdAt <= request.time &&
+        data.updatedAt is timestamp && data.updatedAt <= request.time &&
+        (!('respondedAt' in data) || (data.respondedAt is timestamp && data.respondedAt <= request.time));
+    }
+
+    match /admins/{uid} {
+      allow get: if isSignedIn() && request.auth.uid == uid;
+      allow list, write: if false;
+    }
+
+    match /service_requests/{requestId} {
+      allow get: if isSignedIn() &&
+        isValidId(requestId) &&
+        (existing().userId == request.auth.uid || isAdmin());
+
+      allow list: if isSignedIn() &&
+        (resource.data.userId == request.auth.uid || isAdmin());
+
+      allow create: if isSignedIn() &&
+        isValidId(requestId) &&
+        incoming().userId == request.auth.uid &&
+        incoming().clientEmail == request.auth.token.email &&
+        incoming().keys().hasAll([
+          'userId', 'clientEmail', 'orderRef', 'clientName', 'clientPhone',
+          'siteLocation', 'regionTierId', 'regionLabel', 'distanceKm',
+          'callOutFeeKes', 'mileageFeeKes', 'labourFeeKes', 'partsSubtotalKes',
+          'grandTotalKes', 'itemCount', 'itemsSummary', 'faultNotes', 'status',
+          'clientFollowUp', 'adminResponse', 'technicianName', 'scheduledWindow',
+          'confirmedTotalKes', 'createdAt', 'updatedAt'
+        ]) &&
+        incoming().keys().hasOnly([
+          'userId', 'clientEmail', 'orderRef', 'clientName', 'clientPhone',
+          'siteLocation', 'regionTierId', 'regionLabel', 'distanceKm',
+          'serviceId', 'serviceTitle',
+          'callOutFeeKes', 'mileageFeeKes', 'labourFeeKes', 'partsSubtotalKes',
+          'grandTotalKes', 'itemCount', 'itemsSummary', 'faultNotes', 'status',
+          'clientFollowUp', 'adminResponse', 'technicianName', 'scheduledWindow',
+          'confirmedTotalKes', 'createdAt', 'updatedAt'
+        ]) &&
+        incoming().status in ['Pending Survey', 'Scheduled'] &&
+        incoming().clientFollowUp == '' &&
+        incoming().adminResponse == '' &&
+        incoming().technicianName == '' &&
+        incoming().scheduledWindow == '' &&
+        incoming().confirmedTotalKes == 0 &&
+        isValidServiceRequest(incoming());
+
+      allow update: if isSignedIn() &&
+        isValidId(requestId) &&
+        isValidServiceRequest(incoming()) &&
+        incoming().userId == existing().userId &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().orderRef == existing().orderRef &&
+        incoming().clientEmail == existing().clientEmail &&
+        incoming().updatedAt >= existing().updatedAt &&
+        (
+          (
+            isAdmin() &&
+            incoming().diff(existing()).affectedKeys().hasOnly([
+              'status', 'adminResponse', 'technicianName',
+              'scheduledWindow', 'confirmedTotalKes', 'respondedAt', 'updatedAt'
+            ])
+          ) ||
+          (
+            existing().userId == request.auth.uid &&
+            existing().status != 'Completed' &&
+            existing().status != 'Cancelled' &&
+            incoming().diff(existing()).affectedKeys().hasOnly([
+              'clientFollowUp', 'updatedAt'
+            ])
+          ) ||
+          (
+            existing().userId == request.auth.uid &&
+            existing().status != 'Completed' &&
+            existing().status != 'Cancelled' &&
+            incoming().diff(existing()).affectedKeys().hasOnly([
+              'status', 'updatedAt'
+            ]) &&
+            incoming().status == 'Cancelled'
+          )
+        );
+
+      allow delete: if isSignedIn() &&
+        isValidId(requestId) &&
+        (
+          (existing().userId == request.auth.uid && existing().status != 'Completed') ||
+          isAdmin()
+        );
+    }
+  }
+}

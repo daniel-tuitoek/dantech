@@ -1,0 +1,2187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dantech Electrical — Repairs, Regional Pricing &amp; Parts Shop</title>
+  <meta name="description" content="Certified electrical repairs, upgrades, Kenya regional labour pricing, and genuine 81-SKU electrical hardware price list from Dantech Electrical." />
+  <style>
+    :root {
+      --navy: #041c0c;
+      --royal: #063315;
+      --slate: #094b1f;
+      --green: #02e840;
+      --green-dark: #008a26;
+      --on-green: #03210b;
+      --gold: #f59905;
+      --gold-dark: #b36b00;
+      --on-gold: #1f1200;
+      --bg: #f4faf5;
+      --surface: #ffffff;
+      --surface-low: #ecf7ee;
+      --surface-mid: #e2f1e5;
+      --text: #0b1f11;
+      --muted: #3e5745;
+      --border: #bdd6c3;
+      --danger: #c62828;
+      --radius: 16px;
+      --radius-sm: 10px;
+      --shadow: 0 12px 32px rgba(4, 28, 12, 0.08);
+      --shadow-lg: 0 24px 64px rgba(4, 28, 12, 0.22);
+      --badge-warn-bg: #fff0d1;
+      --card-sel-bg: #effcf2;
+      --nav-bg: rgba(4, 28, 12, 0.94);
+    }
+
+    [data-theme="dark"] {
+      --bg: #041208;
+      --surface: #092112;
+      --surface-low: #06190d;
+      --surface-mid: #0f301b;
+      --text: #ecfdf0;
+      --muted: #9ac0a5;
+      --border: #1e4b2c;
+      --green-dark: #02e840;
+      --gold-dark: #ffb53d;
+      --badge-warn-bg: rgba(245, 153, 5, 0.18);
+      --card-sel-bg: rgba(2, 232, 64, 0.10);
+      --shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+      --shadow-lg: 0 24px 64px rgba(0, 0, 0, 0.6);
+      --nav-bg: rgba(4, 18, 8, 0.95);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    button, input, select, textarea { font-family: inherit; }
+
+    .container {
+      width: 100%;
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* Header */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: var(--nav-bg);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(2, 232, 64, 0.22);
+      color: #fff;
+    }
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      min-height: 66px;
+      flex-wrap: wrap;
+      padding: 8px 0;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      font-size: 1.15rem;
+    }
+    .brand-mark {
+      width: 38px;
+      height: 38px;
+      border-radius: 11px;
+      background: linear-gradient(135deg, rgba(245, 153, 5, 0.30), rgba(2, 232, 64, 0.20));
+      border: 1px solid rgba(245, 153, 5, 0.45);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+    .brand small {
+      display: block;
+      font-size: 0.65rem;
+      letter-spacing: 0.08em;
+      color: var(--green);
+      font-weight: 700;
+      text-transform: uppercase;
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: rgba(255, 255, 255, 0.85);
+    }
+    .nav-links a:hover { color: var(--green); }
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      min-height: 44px;
+      padding: 0 18px;
+      border-radius: 12px;
+      border: 1px solid transparent;
+      font-weight: 700;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: transform 0.14s ease, opacity 0.14s ease, background 0.14s ease;
+    }
+    .btn:active { transform: scale(0.98); }
+    .btn-primary {
+      background: var(--green);
+      color: var(--on-green);
+    }
+    .btn-gold {
+      background: var(--gold);
+      color: var(--on-gold);
+    }
+    .btn-outline-light {
+      background: rgba(255, 255, 255, 0.10);
+      color: #fff;
+      border-color: rgba(2, 232, 64, 0.45);
+    }
+    .btn-outline {
+      background: var(--surface);
+      color: var(--green-dark);
+      border-color: var(--border);
+    }
+    .btn-sm {
+      min-height: 36px;
+      padding: 0 12px;
+      font-size: 0.82rem;
+      border-radius: 9px;
+    }
+    .cart-badge {
+      background: var(--gold);
+      color: var(--on-gold);
+      border-radius: 999px;
+      padding: 2px 7px;
+      font-size: 0.72rem;
+      font-weight: 800;
+    }
+
+    /* Hero */
+    .hero {
+      position: relative;
+      overflow: hidden;
+      background:
+        radial-gradient(circle at 86% 22%, rgba(2, 232, 64, 0.18), transparent 36%),
+        radial-gradient(circle at 14% 84%, rgba(245, 153, 5, 0.16), transparent 40%),
+        linear-gradient(135deg, var(--navy) 0%, var(--royal) 56%, var(--slate) 100%);
+      color: #fff;
+      padding: 58px 0 64px;
+    }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.25fr 0.9fr;
+      gap: 36px;
+      align-items: center;
+    }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid rgba(2, 232, 64, 0.42);
+      background: rgba(2, 232, 64, 0.12);
+      color: var(--green);
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      margin-bottom: 16px;
+    }
+    .hero h1 {
+      font-size: clamp(2.1rem, 4.4vw, 3.45rem);
+      line-height: 1.08;
+      letter-spacing: -0.025em;
+      font-weight: 800;
+      margin-bottom: 16px;
+    }
+    .hero h1 span { color: var(--gold); }
+    .hero p {
+      font-size: 1.05rem;
+      color: rgba(255, 255, 255, 0.84);
+      max-width: 560px;
+      margin-bottom: 26px;
+    }
+    .hero-ctas {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 30px;
+    }
+    .stats-row {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+    }
+    .stat-card {
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 14px;
+      padding: 12px 14px;
+    }
+    .stat-card strong {
+      display: block;
+      font-size: 1.3rem;
+      color: var(--green);
+      font-weight: 800;
+    }
+    .stat-card span {
+      font-size: 0.76rem;
+      color: rgba(255, 255, 255, 0.78);
+    }
+
+    /* Regional Panel inside Hero */
+    .region-panel {
+      background: rgba(4, 28, 12, 0.72);
+      border: 1px solid rgba(2, 232, 64, 0.42);
+      border-radius: 22px;
+      padding: 22px;
+      box-shadow: var(--shadow-lg);
+    }
+    .region-panel h2 {
+      font-size: 1.08rem;
+      color: var(--gold);
+      margin-bottom: 6px;
+    }
+    .region-panel > p {
+      font-size: 0.84rem;
+      color: rgba(255, 255, 255, 0.76);
+      margin-bottom: 14px;
+    }
+    .tier-options {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      margin-bottom: 14px;
+    }
+    .tier-opt {
+      width: 100%;
+      text-align: left;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      border-radius: 12px;
+      padding: 11px 13px;
+      color: #fff;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+    .tier-opt.active {
+      border-color: var(--green);
+      background: rgba(2, 232, 64, 0.16);
+    }
+    .tier-opt strong { display: block; font-size: 0.9rem; }
+    .tier-opt small { display: block; font-size: 0.74rem; color: rgba(255, 255, 255, 0.74); }
+    .tier-rate {
+      font-weight: 800;
+      font-size: 0.84rem;
+      color: var(--gold);
+      white-space: nowrap;
+    }
+    .distance-box {
+      display: none;
+      background: rgba(255, 255, 255, 0.08);
+      border-radius: 12px;
+      padding: 12px;
+      margin-top: 8px;
+    }
+    .distance-box.visible { display: block; }
+    .distance-head {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.82rem;
+      margin-bottom: 8px;
+    }
+    .distance-box input[type="range"] {
+      width: 100%;
+      accent-color: var(--green);
+    }
+    .formula-note {
+      font-size: 0.75rem;
+      color: rgba(255, 255, 255, 0.7);
+      margin-top: 10px;
+      border-top: 1px solid rgba(255, 255, 255, 0.14);
+      padding-top: 10px;
+    }
+
+    /* Sections */
+    section { padding: 52px 0; }
+    .section-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-bottom: 22px;
+    }
+    .section-head h2 {
+      font-size: clamp(1.5rem, 2.8vw, 2.15rem);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+    .section-head p {
+      color: var(--muted);
+      font-size: 0.95rem;
+      max-width: 640px;
+    }
+
+    /* Controls & Chips */
+    .controls-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .input, .select {
+      min-height: 44px;
+      padding: 0 14px;
+      border-radius: 11px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 0.92rem;
+      outline: none;
+    }
+    .input:focus, .select:focus {
+      border-color: var(--green-dark);
+      box-shadow: 0 0 0 3px rgba(2, 232, 64, 0.18);
+    }
+    .input-search { flex: 1; min-width: 220px; }
+    .chip-row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+    }
+    .chip {
+      min-height: 36px;
+      padding: 0 13px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .chip.active {
+      background: var(--navy);
+      color: var(--green);
+      border-color: var(--navy);
+    }
+
+    /* Cards Grid */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+      position: relative;
+      overflow: hidden;
+    }
+    .card.accent-t1 { border-left: 4px solid #008a26; }
+    .card.accent-t2 { border-left: 4px solid #007a4d; }
+    .card.accent-t3 { border-left: 4px solid #c47700; }
+    .card.accent-t4 { border-left: 4px solid #c94400; }
+    .card.selected { border-color: var(--green-dark); background: var(--card-sel-bg); }
+    .card.service-card { cursor: pointer; transition: transform 0.14s ease, border-color 0.14s ease, box-shadow 0.14s ease; }
+    .card.service-card:hover { transform: translateY(-2px); border-color: var(--green-dark); }
+    .card-hint { font-size: 0.72rem; color: var(--green-dark); font-weight: 700; margin-top: 6px; display: inline-flex; align-items: center; gap: 4px; }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 4px 9px;
+      border-radius: 7px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      background: var(--surface-low);
+      color: var(--green-dark);
+    }
+    .badge.t3, .badge.t4 { background: var(--badge-warn-bg); color: var(--gold-dark); }
+    .meta-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+    .card h3 { font-size: 1rem; font-weight: 750; line-height: 1.3; }
+    .card p { font-size: 0.85rem; color: var(--muted); }
+    .price-row {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 10px;
+      padding-top: 8px;
+      border-top: 1px solid var(--surface-mid);
+    }
+    .price {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-weight: 800;
+      font-size: 1.05rem;
+      color: var(--green-dark);
+    }
+    .sku-code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: var(--muted);
+    }
+    .qty-stepper {
+      display: inline-flex;
+      align-items: center;
+      background: var(--green);
+      color: var(--on-green);
+      border-radius: 9px;
+      overflow: hidden;
+    }
+    .qty-stepper button {
+      width: 32px;
+      height: 34px;
+      border: 0;
+      background: transparent;
+      color: var(--on-green);
+      font-size: 1rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .qty-stepper span {
+      min-width: 24px;
+      text-align: center;
+      font-weight: 800;
+      font-size: 0.86rem;
+    }
+
+    /* Drawer / Quote Builder */
+    .drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(4, 28, 12, 0.56);
+      z-index: 90;
+      display: none;
+    }
+    .drawer-backdrop.open { display: block; }
+    .drawer {
+      position: fixed;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      width: min(440px, 100vw);
+      background: var(--surface);
+      z-index: 100;
+      box-shadow: var(--shadow-lg);
+      transform: translateX(100%);
+      transition: transform 0.22s ease;
+      display: flex;
+      flex-direction: column;
+    }
+    .drawer.open { transform: translateX(0); }
+    .drawer-head {
+      padding: 18px 20px;
+      background: var(--navy);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .drawer-body {
+      flex: 1;
+      overflow-y: auto;
+      padding: 18px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .drawer-item {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .summary-box {
+      background: linear-gradient(135deg, var(--navy), var(--royal));
+      color: #fff;
+      border-radius: 14px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      border: 1px solid rgba(2, 232, 64, 0.55);
+    }
+    .summary-line {
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 0.86rem;
+      color: rgba(255, 255, 255, 0.82);
+    }
+    .summary-total {
+      display: flex;
+      justify-content: space-between;
+      border-top: 1px solid rgba(255, 255, 255, 0.2);
+      padding-top: 8px;
+      margin-top: 4px;
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: var(--gold);
+    }
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .field label {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--muted);
+    }
+    .field textarea {
+      min-height: 76px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      resize: vertical;
+    }
+    .drawer-actions-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    /* Empty state */
+    .empty-state {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 36px 20px;
+      border: 1px dashed var(--border);
+      border-radius: var(--radius);
+      background: var(--surface);
+      color: var(--muted);
+    }
+    .empty-state strong { display: block; color: var(--text); margin-bottom: 6px; font-size: 1rem; }
+
+    /* Trust / Why Dantech & FAQ */
+    .trust-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+      margin-bottom: 36px;
+    }
+    .trust-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      box-shadow: var(--shadow);
+    }
+    .trust-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 11px;
+      background: rgba(2, 232, 64, 0.14);
+      border: 1px solid rgba(2, 232, 64, 0.35);
+      display: grid;
+      place-items: center;
+      font-size: 1.15rem;
+      margin-bottom: 12px;
+    }
+    .trust-card h3 { font-size: 0.96rem; font-weight: 800; margin-bottom: 6px; }
+    .trust-card p { font-size: 0.84rem; color: var(--muted); }
+
+    .faq-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      max-width: 860px;
+    }
+    .faq-item {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+    }
+    .faq-item summary {
+      padding: 15px 18px;
+      font-weight: 700;
+      font-size: 0.94rem;
+      cursor: pointer;
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .faq-item summary::-webkit-details-marker { display: none; }
+    .faq-item summary::after {
+      content: "+";
+      font-size: 1.2rem;
+      font-weight: 800;
+      color: var(--green-dark);
+      flex-shrink: 0;
+    }
+    .faq-item[open] summary::after { content: "−"; }
+    .faq-item p {
+      padding: 0 18px 16px;
+      font-size: 0.88rem;
+      color: var(--muted);
+      border-top: 1px solid var(--surface-mid);
+      padding-top: 12px;
+    }
+
+    /* Service Details Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(4, 28, 12, 0.62);
+      z-index: 105;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal {
+      width: min(640px, 100%);
+      max-height: 90vh;
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      box-shadow: var(--shadow-lg);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+    .modal-head {
+      background: var(--navy);
+      color: #fff;
+      padding: 18px 20px;
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .modal-head h3 { font-size: 1.12rem; line-height: 1.3; margin-top: 6px; }
+    .modal-body {
+      padding: 18px 20px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .breakdown-box {
+      background: var(--surface-low);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .breakdown-line {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.86rem;
+      color: var(--muted);
+    }
+    .breakdown-line strong { color: var(--text); }
+    .breakdown-total {
+      display: flex;
+      justify-content: space-between;
+      border-top: 1px solid var(--border);
+      padding-top: 8px;
+      margin-top: 4px;
+      font-size: 1rem;
+      font-weight: 800;
+      color: var(--green-dark);
+    }
+    .survey-note {
+      background: var(--badge-warn-bg);
+      color: var(--gold-dark);
+      border: 1px solid rgba(245, 153, 5, 0.35);
+      border-radius: 12px;
+      padding: 11px 13px;
+      font-size: 0.82rem;
+      font-weight: 600;
+    }
+    .rec-list { display: flex; flex-direction: column; gap: 8px; }
+    .rec-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 12px;
+      background: var(--surface);
+    }
+    .modal-foot {
+      padding: 14px 20px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      gap: 10px;
+      justify-content: flex-end;
+      flex-wrap: wrap;
+    }
+
+    /* Floating Quote Bar */
+    .floating-bar {
+      position: fixed;
+      left: 50%;
+      bottom: 16px;
+      transform: translateX(-50%) translateY(120px);
+      width: min(560px, calc(100vw - 24px));
+      background: var(--navy);
+      color: #fff;
+      border: 1px solid var(--green);
+      border-radius: 16px;
+      padding: 10px 12px 10px 16px;
+      box-shadow: var(--shadow-lg);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      z-index: 80;
+      opacity: 0;
+      pointer-events: none;
+      transition: transform 0.22s ease, opacity 0.22s ease;
+    }
+    .floating-bar.visible {
+      transform: translateX(-50%) translateY(0);
+      opacity: 1;
+      pointer-events: auto;
+    }
+    .floating-bar strong { font-size: 0.96rem; color: var(--gold); display: block; }
+    .floating-bar span { font-size: 0.78rem; color: rgba(255, 255, 255, 0.82); }
+
+    /* Print Sheet (hidden on screen, shown in print/PDF) */
+    #printSheet { display: none; }
+    @media print {
+      body { background: #fff !important; color: #000 !important; }
+      .navbar, main, footer, .drawer-backdrop, .drawer, .modal-backdrop, .floating-bar, .toast {
+        display: none !important;
+      }
+      #printSheet {
+        display: block !important;
+        padding: 24px;
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+        color: #111;
+      }
+      .ps-head {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        border-bottom: 3px solid #041c0c;
+        padding-bottom: 14px;
+        margin-bottom: 18px;
+      }
+      .ps-head h1 { font-size: 22px; color: #041c0c; margin-bottom: 4px; }
+      .ps-meta { font-size: 12px; color: #333; text-align: right; }
+      .ps-box {
+        border: 1px solid #ccc;
+        border-radius: 8px;
+        padding: 12px;
+        margin-bottom: 16px;
+        font-size: 13px;
+      }
+      .ps-table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-bottom: 16px;
+        font-size: 13px;
+      }
+      .ps-table th, .ps-table td {
+        border-bottom: 1px solid #ddd;
+        padding: 8px 6px;
+        text-align: left;
+      }
+      .ps-table th { background: #f2f7f3; color: #041c0c; }
+      .ps-right { text-align: right !important; }
+      .ps-totals { margin-left: auto; width: 280px; font-size: 13px; }
+      .ps-totals div { display: flex; justify-content: space-between; padding: 4px 0; }
+      .ps-grand {
+        border-top: 2px solid #041c0c;
+        margin-top: 6px;
+        padding-top: 6px !important;
+        font-size: 16px;
+        font-weight: 800;
+        color: #041c0c;
+      }
+      .ps-foot { margin-top: 24px; font-size: 11px; color: #555; border-top: 1px solid #ddd; padding-top: 10px; }
+    }
+
+    /* Footer */
+    footer {
+      background: var(--navy);
+      color: rgba(255, 255, 255, 0.82);
+      padding: 40px 0 28px;
+      margin-top: 24px;
+      border-top: 2px solid rgba(2, 232, 64, 0.35);
+    }
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.5fr 1fr 1fr;
+      gap: 24px;
+      margin-bottom: 24px;
+    }
+    .footer-grid h4 { color: var(--green); margin-bottom: 10px; font-size: 0.92rem; }
+    .footer-grid p, .footer-grid li { font-size: 0.84rem; list-style: none; margin-bottom: 6px; }
+    .footer-bottom {
+      border-top: 1px solid rgba(255, 255, 255, 0.14);
+      padding-top: 16px;
+      font-size: 0.78rem;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: var(--navy);
+      color: #fff;
+      border: 1px solid var(--green);
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.18s ease, transform 0.18s ease;
+      z-index: 120;
+    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    /* Responsive */
+    @media (max-width: 960px) {
+      .hero-grid { grid-template-columns: 1fr; }
+      .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .stats-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .trust-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .footer-grid { grid-template-columns: 1fr; }
+      .nav-links { display: none; }
+    }
+    @media (max-width: 600px) {
+      .grid { grid-template-columns: 1fr; }
+      .trust-grid { grid-template-columns: 1fr; }
+      .hero { padding: 38px 0 42px; }
+      section { padding: 36px 0; }
+      body { padding-bottom: 76px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="#top" class="brand">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="#f59905"><path d="M13 2L3 14h7l-1 8 10-12h-7l1-8z"/></svg>
+        </span>
+        <span>DANTECH<small>Electrical Services &amp; Parts</small></span>
+      </a>
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="#services">Repairs &amp; Upgrades</a>
+        <a href="#shop">Parts Price List</a>
+        <a href="#faq">FAQ</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <div class="nav-actions">
+        <button class="btn btn-outline-light btn-sm" id="themeToggleBtn" type="button" aria-label="Toggle dark mode" title="Toggle light or dark theme">
+          Dark
+        </button>
+        <button class="btn btn-primary btn-sm" id="openQuoteBtn" type="button">
+          Quote <span class="cart-badge" id="navQuoteBadge">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <span class="eyebrow">Kenya Regional Pricing · Official Price List</span>
+          <h1>Powering Every <span>Circuit Right</span></h1>
+          <p>
+            Certified residential, commercial, and three-phase industrial electrical repairs paired with our genuine 81-SKU Kenyan hardware price list — calculated live for your region.
+          </p>
+          <div class="hero-ctas">
+            <a class="btn btn-gold" href="#services">Explore 20 Repair Services</a>
+            <a class="btn btn-outline-light" href="#shop">Browse 81-SKU Shop</a>
+          </div>
+          <div class="stats-row">
+            <div class="stat-card"><strong>20</strong><span>Repair Services</span></div>
+            <div class="stat-card"><strong>81</strong><span>Official SKUs</span></div>
+            <div class="stat-card"><strong>4</strong><span>Complexity Tiers</span></div>
+            <div class="stat-card"><strong id="heroMultiplier">1.25×</strong><span id="heroRegionLabel">Tier A · Metro</span></div>
+          </div>
+        </div>
+
+        <aside class="region-panel" id="regions" aria-label="Regional Pricing Calculator">
+          <h2>Select Kenya Service Region</h2>
+          <p>All repair estimates below update automatically with your chosen labour multiplier and call-out fee.</p>
+          <div class="tier-options" id="regionOptions"></div>
+          <div class="distance-box" id="distanceBox">
+            <div class="distance-head">
+              <span>Distance from town center: <strong id="distanceValue">15 km</strong></span>
+              <span id="mileageValue" style="color: var(--gold); font-weight: 700;">+KES 250</span>
+            </div>
+            <input type="range" id="distanceSlider" min="0" max="120" step="5" value="15" aria-label="Distance in kilometers" />
+          </div>
+          <div class="formula-note">
+            Formula: Call-out + Mileage + (Base Labour × Multiplier) + Shop Parts
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section id="services">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2>Electrical Repairs &amp; Upgrades</h2>
+            <p>From minor 13A sockets and LED lighting to ATS changeovers, solar hybrids, and three-phase industrial switchgear.</p>
+          </div>
+        </div>
+        <div class="controls-bar">
+          <input class="input input-search" id="serviceSearch" type="search" placeholder="Search repair, fault, solar, shower, 3-phase…" />
+        </div>
+        <div class="chip-row" id="tierChips"></div>
+        <div class="grid" id="servicesGrid"></div>
+      </div>
+    </section>
+
+    <section id="shop" style="background: var(--surface-low); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2>Dantech Official Parts Shop</h2>
+            <p id="shopCountText">Showing 81 of 81 verified SKUs from the Dantech Electrical price list.</p>
+          </div>
+          <select class="select" id="shopSort" aria-label="Sort products">
+            <option value="SKU">Sort: SKU Code</option>
+            <option value="PRICE_ASC">Price: Low → High</option>
+            <option value="PRICE_DESC">Price: High → Low</option>
+            <option value="BRAND">Brand: A–Z</option>
+          </select>
+        </div>
+        <div class="controls-bar">
+          <input class="input input-search" id="shopSearch" type="search" placeholder="Search SKU, brand, cable gauge, amp rating…" />
+          <select class="select" id="brandFilter" aria-label="Filter by brand">
+            <option value="">All Brands</option>
+          </select>
+          <button class="btn btn-outline btn-sm" id="resetShopBtn" type="button">Reset Filters</button>
+          <button class="btn btn-primary btn-sm" id="exportCsvBtn" type="button">Download CSV</button>
+        </div>
+        <div class="chip-row" id="categoryChips"></div>
+        <div class="grid" id="shopGrid"></div>
+      </div>
+    </section>
+
+    <section id="faq">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2>Why Choose Dantech Electrical</h2>
+            <p>Built for homeowners, property managers, and industrial sites across Kenya who want clear pricing before work begins.</p>
+          </div>
+        </div>
+        <div class="trust-grid">
+          <div class="trust-card">
+            <div class="trust-icon" aria-hidden="true">⚡</div>
+            <h3>Certified Technicians</h3>
+            <p>Qualified electrical engineers covering domestic wiring, solar hybrids, ATS changeovers, and 3-phase switchgear.</p>
+          </div>
+          <div class="trust-card">
+            <div class="trust-icon" aria-hidden="true">📍</div>
+            <h3>Transparent Regional Rates</h3>
+            <p>Instant labour multiplier and call-out calculation for Tier A Metro, Tier B Major Towns, and Tier C Upcountry.</p>
+          </div>
+          <div class="trust-card">
+            <div class="trust-icon" aria-hidden="true">🛡️</div>
+            <h3>Genuine 81-SKU Hardware</h3>
+            <p>Authentic Powermax, Schneider, Chint, EA Cables, HTG, Philips, Yaki, and Ingco materials at official unit prices.</p>
+          </div>
+          <div class="trust-card">
+            <div class="trust-icon" aria-hidden="true">🧾</div>
+            <h3>Itemized Quotes &amp; PDF</h3>
+            <p>Build your full bill of materials online, export a CSV price list, print a clean PDF quote, or email dispatch directly.</p>
+          </div>
+        </div>
+
+        <h3 style="font-size: 1.25rem; font-weight: 800; margin-bottom: 14px;">Frequently Asked Questions</h3>
+        <div class="faq-list">
+          <details class="faq-item">
+            <summary>How does Kenya regional pricing work?</summary>
+            <p>Tier A (Nairobi, Westlands, Karen, Mombasa) uses a 1.25× labour multiplier with a KES 2,000 call-out fee. Tier B (Nakuru, Kisumu, Eldoret, Thika, Kiambu, Ruiru) uses 1.00× base labour and a KES 1,200 call-out fee. Tier C (upcountry &amp; rural) uses 0.85× labour, KES 900 call-out, and KES 50/km beyond the first 10 km free zone.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Are Tier 3 and Tier 4 project quotes final?</summary>
+            <p>Tier 1 and Tier 2 estimates reflect standard site conditions. Complex Tier 3 and Tier 4 jobs—such as full rewiring, solar PV hybrids, 3-phase panels, and capacitor banks—are confirmed after an on-site technical load survey.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Can I purchase parts without booking a repair?</summary>
+            <p>Yes. Add any items from our 81-SKU price list to your quote without selecting a repair service—the call-out fee automatically drops to KES 0 so you only see the genuine parts total.</p>
+          </details>
+          <details class="faq-item">
+            <summary>How do I submit my quote for dispatch?</summary>
+            <p>Open Your Dantech Quote, enter your name, phone, and estate/town, then click Send Quote via Email (dantuitoek@gmail.com), Copy Itemized Quote, or Print / Save PDF to share with your project team.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="contact">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h4>Dantech Electrical</h4>
+          <p>Certified domestic, commercial, and industrial electrical engineering with transparent regional pricing across Kenya.</p>
+          <p style="margin-top: 10px;">Dispatch Email: <a href="mailto:dantuitoek@gmail.com" style="color: var(--gold); font-weight: 700;">dantuitoek@gmail.com</a></p>
+        </div>
+        <div>
+          <h4>Regional Coverage</h4>
+          <ul>
+            <li>Tier A · Nairobi, Westlands, Karen, Mombasa (1.25×)</li>
+            <li>Tier B · Nakuru, Kisumu, Eldoret, Thika, Kiambu (1.00×)</li>
+            <li>Tier C · Rural &amp; Upcountry (0.85× + mileage)</li>
+          </ul>
+        </div>
+        <div>
+          <h4>Quick Links</h4>
+          <ul>
+            <li><a href="#services">Repair Services</a></li>
+            <li><a href="#shop">Parts Price List</a></li>
+            <li><a href="#regions">Rate Calculator</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© <span id="yearNow">2026</span> Dantech Electrical. All prices in Kenyan Shillings (KES).</span>
+        <span>Estimates for Tier 3 &amp; 4 projects are confirmed after on-site technical survey.</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Quote Drawer -->
+  <div class="drawer-backdrop" id="drawerBackdrop"></div>
+  <aside class="drawer" id="quoteDrawer" aria-label="Quote Builder">
+    <div class="drawer-head">
+      <div>
+        <strong style="font-size: 1.05rem;">Your Dantech Quote</strong>
+        <div style="font-size: 0.76rem; color: var(--green);" id="drawerRegionText">Tier A · Metro (1.25×)</div>
+      </div>
+      <button class="btn btn-outline-light btn-sm" id="closeQuoteBtn" type="button">Close</button>
+    </div>
+    <div class="drawer-body">
+      <div id="drawerServiceSection"></div>
+      <div id="drawerPartsSection"></div>
+
+      <div class="summary-box">
+        <div class="summary-line"><span>Call-Out &amp; Inspection</span><strong id="sumCallOut">KES 0</strong></div>
+        <div class="summary-line" id="sumMileageRow" style="display:none;"><span>Upcountry Mileage</span><strong id="sumMileage">KES 0</strong></div>
+        <div class="summary-line"><span>Adjusted Labour</span><strong id="sumLabour">KES 0</strong></div>
+        <div class="summary-line"><span>Parts Subtotal</span><strong id="sumParts">KES 0</strong></div>
+        <div class="summary-total"><span>Total Estimate</span><span id="sumTotal">KES 0</span></div>
+      </div>
+
+      <div class="field">
+        <label for="clientName">Full Name</label>
+        <input class="input" id="clientName" type="text" placeholder="e.g. Grace Wanjiku" />
+      </div>
+      <div class="field">
+        <label for="clientPhone">Phone Number</label>
+        <input class="input" id="clientPhone" type="tel" placeholder="e.g. 0712 345 678" />
+      </div>
+      <div class="field">
+        <label for="siteLocation">Estate / Building / Town</label>
+        <input class="input" id="siteLocation" type="text" placeholder="e.g. Kilimani, Nairobi" />
+      </div>
+      <div class="field">
+        <label for="faultNotes">Fault or Upgrade Notes</label>
+        <textarea id="faultNotes" placeholder="Describe the issue, circuit rating, or preferred visit time…"></textarea>
+      </div>
+
+      <button class="btn btn-primary" id="copyQuoteBtn" type="button">Copy Itemized Quote</button>
+      <div class="drawer-actions-row">
+        <button class="btn btn-outline btn-sm" id="printQuoteBtn" type="button">Print / Save PDF</button>
+        <button class="btn btn-outline btn-sm" id="downloadQuoteBtn" type="button">Download .TXT</button>
+      </div>
+      <a class="btn btn-gold" id="emailQuoteBtn" href="mailto:dantuitoek@gmail.com">Send Quote via Email</a>
+      <button class="btn btn-outline btn-sm" id="clearQuoteBtn" type="button">Clear Quote</button>
+    </div>
+  </aside>
+
+  <!-- Service Details Modal -->
+  <div class="modal-backdrop" id="serviceModalBackdrop" role="dialog" aria-modal="true" aria-labelledby="modalServiceTitle">
+    <div class="modal">
+      <div class="modal-head">
+        <div>
+          <span class="badge" id="modalTierBadge">Tier 1</span>
+          <h3 id="modalServiceTitle">Service Details</h3>
+          <div style="font-size: 0.8rem; color: rgba(255,255,255,0.78); margin-top: 4px;" id="modalServiceMeta"></div>
+        </div>
+        <button class="btn btn-outline-light btn-sm" id="closeModalBtn" type="button">Close</button>
+      </div>
+      <div class="modal-body">
+        <p id="modalServiceSummary" style="font-size: 0.94rem;"></p>
+        <div id="modalSurveyNote" class="survey-note" style="display:none;">
+          Note: Final pricing and material quantities for Tier 3 &amp; 4 projects are confirmed after an on-site technical load survey.
+        </div>
+        <div class="breakdown-box" id="modalBreakdown"></div>
+        <div>
+          <h4 style="font-size: 0.9rem; font-weight: 800; margin-bottom: 8px;">Recommended Parts From Catalog</h4>
+          <div class="rec-list" id="modalRecParts"></div>
+        </div>
+      </div>
+      <div class="modal-foot">
+        <button class="btn btn-outline btn-sm" id="modalCloseFootBtn" type="button">Keep Browsing</button>
+        <button class="btn btn-primary" id="modalSelectBtn" type="button">Add to Quote</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Floating Mobile/Quick Quote Bar -->
+  <div class="floating-bar" id="floatingQuoteBar" aria-live="polite">
+    <div>
+      <strong id="floatTotal">KES 0</strong>
+      <span id="floatMeta">0 items in quote</span>
+    </div>
+    <button class="btn btn-primary btn-sm" id="floatOpenBtn" type="button">View Quote</button>
+  </div>
+
+  <!-- Printable Invoice Sheet -->
+  <section id="printSheet" aria-hidden="true"></section>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      const REGIONS = [
+        { id: "TIER_A", shortName: "Tier A · Metro", title: "Metro & High-Cost Hubs", hubs: "Nairobi CBD, Westlands, Karen, Mombasa Island", multiplier: 1.25, callOut: 2000, freeKm: 0, rateKm: 0 },
+        { id: "TIER_B", shortName: "Tier B · Towns", title: "Major Towns & Peri-Urban", hubs: "Nakuru, Kisumu, Eldoret, Thika, Kiambu, Ruiru", multiplier: 1.0, callOut: 1200, freeKm: 0, rateKm: 0 },
+        { id: "TIER_C", shortName: "Tier C · Upcountry", title: "Rural & Upcountry Areas", hubs: "Outside major towns & county hubs", multiplier: 0.85, callOut: 900, freeKm: 10, rateKm: 50 }
+      ];
+
+      const TIERS = [
+        { level: 1, short: "Tier 1 · Simple", title: "Simple Circuit Repairs", survey: false },
+        { level: 2, short: "Tier 2 · Moderate", title: "Moderate Circuit Repairs", survey: false },
+        { level: 3, short: "Tier 3 · Advanced", title: "Advanced Electrical Work", survey: true },
+        { level: 4, short: "Tier 4 · Complex", title: "Complex Industrial & 3-Phase", survey: true }
+      ];
+
+      const SERVICES = [
+        ["SRV-101", 1, "Light Switches, Dimmers & 13A Sockets", "Replace faulty switches, dimmers, or burnt wall sockets", 1000, "45 min"],
+        ["SRV-102", 1, "LED Lighting & Fixture Installation", "Bulbs, fluorescent tubes, ballasts & ceiling lights", 950, "45 – 60 min"],
+        ["SRV-103", 1, "Extension Cords & Surge Protectors", "Troubleshoot loose plugs, burnt cables & power strips", 800, "30 – 45 min"],
+        ["SRV-104", 1, "Ceiling Fan & Regulator Repair", "Mounting, capacitor swap & speed controller fix", 1350, "60 – 90 min"],
+        ["SRV-105", 1, "Doorbell & Basic Intercom Wiring", "Bell push buttons, chimes & low-voltage continuity", 1200, "60 min"],
+        ["SRV-201", 2, "MCB Circuit Breaker & Fuse Replacement", "Swap tripped, weak, or burnt breakers in your DB", 2400, "1 – 2 hrs"],
+        ["SRV-202", 2, "Short Circuit & Earth Leakage Fault Finding", "Diagnose nuisance tripping or partial room power loss", 3500, "2 – 3 hrs"],
+        ["SRV-203", 2, "Instant Shower & Water Heater Repair", "Heating elements, thermostats, pressure switches & DP", 3200, "2 hrs"],
+        ["SRV-204", 2, "Domestic Appliance Diagnostics & Repair", "Microwaves, kettles, irons, blenders & fridge relays", 2800, "1.5 – 3 hrs"],
+        ["SRV-205", 2, "Single-Phase Consumer Unit (DB) Upgrade", "Upgrade old fuse box to RCCB & SPD protected DB", 4500, "3 – 4 hrs"],
+        ["SRV-301", 3, "Full House or Office Rewiring", "Complete circuit redesign, conduit pull & load balancing", 18500, "2 – 4 days"],
+        ["SRV-302", 3, "Earthing Upgrade & Lightning Arrestor", "Low-resistance ground pit, copper rod & roof arrestor", 11000, "1 day"],
+        ["SRV-303", 3, "Generator Changeover Switch (Manual / ATS)", "Automatic or manual source transfer without back-feed", 9500, "4 – 6 hrs"],
+        ["SRV-304", 3, "Solar PV, Hybrid Inverter & Battery Backup", "Full solar array, MPPT, lithium/gel bank & commissioning", 16000, "1 – 2 days"],
+        ["SRV-305", 3, "EV Charger & Heavy-Duty AC Circuit", "Dedicated high-current armoured radial with RCBO", 8500, "4 – 6 hrs"],
+        ["SRV-401", 4, "Three-Phase DB Assembly & Load Balancing", "Commercial 3-phase panel build & phase failure protection", 24000, "2 – 3 days"],
+        ["SRV-402", 4, "Motor Rewinding & DOL / Star-Delta Starters", "Contactor panels, overload relays & starter diagnostics", 22000, "1 – 3 days"],
+        ["SRV-403", 4, "Industrial Control Panels & PLC Diagnostics", "Automation cabinets, sensor loops & relay logic faults", 35000, "2 – 4 days"],
+        ["SRV-404", 4, "Power Factor Correction Capacitor Bank", "Reduce reactive KPLC penalties with automatic banks", 32000, "2 – 3 days"],
+        ["SRV-405", 4, "Generator Synchronization & Switchgear Service", "Commercial switchgear maintenance & paralleling", 45000, "3 – 5 days"]
+      ].map(s => ({ id: s[0], tier: s[1], title: s[2], summary: s[3], baseLabour: s[4], time: s[5] }));
+
+      const CATEGORIES = [
+        { code: "SWT", name: "Switches" },
+        { code: "LGT", name: "Lighting" },
+        { code: "BRK", name: "Breakers" },
+        { code: "CBL", name: "Cables" },
+        { code: "CND", name: "Hardware" },
+        { code: "IND", name: "Industrial" },
+        { code: "SPL", name: "Showers" },
+        { code: "TLS", name: "Tools" }
+      ];
+
+      // Official 81-SKU Dantech Electrical unit price list
+      const SKUS = [
+        ["DAN-SWT-001","SWT","Powermax","One Gang One Way Switch","1G 1W","1pc",100],
+        ["DAN-SWT-002","SWT","Powermax","One Gang Two Way Switch","1G 2W","1pc",110],
+        ["DAN-SWT-003","SWT","Powermax","Two Gang Two Way Switch","2G 2W","1pc",140],
+        ["DAN-SWT-004","SWT","Powermax","Three Gang Three Way Switch","3G 3W","1pc",200],
+        ["DAN-SWT-005","SWT","Powermax","Double Pole Switch 45A","45A DP","1pc",750],
+        ["DAN-SWT-081","SWT","Standard","Intermittent Switch","Standard","1pc",180],
+        ["DAN-SWT-006","SWT","Standard","Timer Switch","Timer","1pc",3500],
+        ["DAN-LGT-007","LGT","Yaki","LED Bulb","Standard","1pc",200],
+        ["DAN-LGT-008","LGT","Yaki","LED Screw Bulb","Screw","1pc",200],
+        ["DAN-LGT-009","LGT","Yaki","2ft LED Fluorescent Tube","2ft LED","1pc",250],
+        ["DAN-LGT-010","LGT","Philips","2ft Fluorescent Tube","2ft","1pc",150],
+        ["DAN-LGT-011","LGT","Yaki","4ft LED Fluorescent Tube","4ft LED","1pc",265],
+        ["DAN-LGT-012","LGT","Powermax","2ft Fluorescent Fixture","2ft","1pc",950],
+        ["DAN-LGT-013","LGT","Powermax","4ft Fluorescent Fixture","4ft","1pc",1050],
+        ["DAN-LGT-014","LGT","Philips","Starter 4-22W","4-22W","1pc",60],
+        ["DAN-LGT-015","LGT","Standard","Straight Bulb Holder","Straight","1pc",100],
+        ["DAN-LGT-016","LGT","Standard","Pendant Bulb Holder","Pendant","1pc",180],
+        ["DAN-SWT-017","SWT","Powermax","Single Socket Powermax","13A Single","1pc",250],
+        ["DAN-SWT-018","SWT","Powermax","Double Socket Powermax","13A Double","1pc",400],
+        ["DAN-SWT-019","SWT","Powermax","Cooker Unit Socket 45A","45A","1pc",650],
+        ["DAN-SWT-020","SWT","Standard","Single Metal Clad Socket","Metal Clad","1pc",550],
+        ["DAN-SWT-021","SWT","Standard","Double Metal Socket","Metal Clad","1pc",850],
+        ["DAN-IND-022","IND","Powermax","Industrial Socket Powermax","Industrial","1pc",1500],
+        ["DAN-BRK-023","BRK","Powermax","Consumer Unit (CCU) 8 Way","8 Way","1pc",4000],
+        ["DAN-BRK-024","BRK","Powermax","Consumer Unit 4 Way","4 Way","1pc",2500],
+        ["DAN-BRK-025","BRK","Standard","MCB Double Pole Breaker 100A","100A DP","1pc",600],
+        ["DAN-BRK-026","BRK","Powermax","MCB Double Breaker 63A","63A DP","1pc",550],
+        ["DAN-BRK-027","BRK","Powermax","MCB Single Breaker 63A","63A SP","1pc",400],
+        ["DAN-BRK-028","BRK","Powermax","MCB Single Breaker 45A","45A SP","1pc",350],
+        ["DAN-BRK-029","BRK","Powermax","MCB Single Breaker 32A","32A SP","1pc",350],
+        ["DAN-BRK-030","BRK","Powermax","MCB Breaker 10A","10A","1pc",350],
+        ["DAN-BRK-031","BRK","Powermax","MCB Breaker 6A","6A","1pc",350],
+        ["DAN-BRK-032","BRK","Chint","MCCB 250A Four Pole","250A 4P","1pc",12500],
+        ["DAN-BRK-033","BRK","Chint","MCCB 150A Four Pole","150A 4P","1pc",7500],
+        ["DAN-IND-034","IND","Chint","3P AC Contactor 50A","50A 3P","1pc",3500],
+        ["DAN-BRK-035","BRK","Windsor","Double Pole Cut Out","DP","1pc",1250],
+        ["DAN-BRK-036","BRK","Windsor","Single Cut Out","SP","1pc",650],
+        ["DAN-SWT-037","SWT","Yaki","Top Plug Yaki","13A","1pc",200],
+        ["DAN-BRK-038","BRK","AVS","Surge Protector AVS","AVS","1pc",4500],
+        ["DAN-BRK-039","BRK","Schneider","RCCB 300mA","300mA","1pc",5500],
+        ["DAN-BRK-040","BRK","Schneider","RCCB 100mA","100mA","1pc",3500],
+        ["DAN-BRK-041","BRK","Schneider","RCCB 30mA","30mA","1pc",3000],
+        ["DAN-BRK-042","BRK","Standard","Complete Lightning Arrestor","Complete","1pc",4500],
+        ["DAN-BRK-043","BRK","Powermax","Voltage Stabilizer","Stabilizer","1pc",5500],
+        ["DAN-CBL-044","CBL","HTG","1.5mm² Twin With Earth","1.5mm²","Roll",9500],
+        ["DAN-CBL-045","CBL","HTG","2.5mm² Twin With Earth","2.5mm²","Roll",16000],
+        ["DAN-CND-046","CND","Standard","Cable Clip 14mm","14mm","Pkt",150],
+        ["DAN-CBL-047","CBL","Standard","2.5mm² Flex Cable","2.5mm²","Roll",18500],
+        ["DAN-CBL-048","CBL","EA Cables","2.5mm² R/Y/B Single Core","2.5mm²","Roll",5800],
+        ["DAN-CBL-049","CBL","Standard","4.0mm² Flex Cable","4.0mm²","Roll",25000],
+        ["DAN-CBL-050","CBL","EA Cables","4.0mm² R/Y/B Single Core","4.0mm²","Roll",9000],
+        ["DAN-CBL-051","CBL","EA Cables","6.0mm² R/Y/B Single Core","6.0mm²","Roll",12000],
+        ["DAN-CBL-052","CBL","EA Cables","10mm² R/Y/B Single Core","10mm²","Roll",20500],
+        ["DAN-CBL-053","CBL","Standard","2.5mm² Iron Cable","2.5mm²","Roll",3500],
+        ["DAN-CND-054","CND","3M","Insulating Tape 3M","Standard","1pc",80],
+        ["DAN-CND-055","CND","Standard","Connector Strip 10mm","10mm","1pc",100],
+        ["DAN-CND-056","CND","Standard","Connector Strip 8mm","8mm","1pc",80],
+        ["DAN-LGT-057","LGT","Vellmax/Windsor","Floodlight 300W","300W","1pc",8000],
+        ["DAN-LGT-058","LGT","Vellmax","Floodlight 100W","100W","1pc",3500],
+        ["DAN-LGT-059","LGT","Vellmax","Floodlight 50W","50W","1pc",2500],
+        ["DAN-LGT-060","LGT","Vellmax","Floodlight 30W","30W","1pc",1500],
+        ["DAN-SPL-061","SPL","Enerduc","Instant Shower Head","Instant","1pc",3000],
+        ["DAN-CND-062","CND","Standard","PVC Trunking","PVC","1pc",150],
+        ["DAN-CND-063","CND","Standard","PVC Connectors","PVC","1pc",500],
+        ["DAN-CND-064","CND","Standard","Metal Trunking","Metal","1pc",3500],
+        ["DAN-CND-065","CND","Standard","Meter Box","Standard","1pc",2500],
+        ["DAN-CND-066","CND","Standard","Gypsum 1 Inch","1 Inch","Carton",250],
+        ["DAN-CND-067","CND","Standard","Gypsum 2 Inch","2 Inch","Carton",300],
+        ["DAN-CND-068","CND","Standard","2BA Screw","2BA","Pkt",250],
+        ["DAN-CND-069","CND","Standard","Terminal Cable Lug","Terminal","Pkt",150],
+        ["DAN-CND-070","CND","Standard","Copper Cable Lug","Copper","Pkt",200],
+        ["DAN-CND-071","CND","Standard","Cable Gland","Standard","Pkt",550],
+        ["DAN-CND-072","CND","Standard","Saddle","Standard","1pc",10],
+        ["DAN-CND-073","CND","Standard","Steel Nail","Standard","Pkt",300],
+        ["DAN-CND-074","CND","Standard","Earth Electrode 4ft","4ft","1pc",750],
+        ["DAN-LGT-075","LGT","Standard","Starter 4-22W (Carton)","4-22W","Carton",60],
+        ["DAN-CND-076","CND","Standard","Wall Plug","Standard","Pkt",650],
+        ["DAN-TLS-077","TLS","Standard","Safety Boot","PPE","Pair",3500],
+        ["DAN-TLS-078","TLS","Standard","Uniform","PPE","Pair",4000],
+        ["DAN-TLS-079","TLS","Standard","Cordless Drill","Cordless","1pc",6500],
+        ["DAN-TLS-080","TLS","Ingco","Ingco Electrical Tools","Tool Set","Set",100000]
+      ].map(p => ({ id: p[0], cat: p[1], brand: p[2], name: p[3], rating: p[4], unit: p[5], price: p[6] }));
+
+      const SERVICE_PARTS = {
+        "SRV-101": ["DAN-SWT-001", "DAN-SWT-003", "DAN-SWT-017", "DAN-SWT-018"],
+        "SRV-102": ["DAN-LGT-007", "DAN-LGT-009", "DAN-LGT-012", "DAN-LGT-015"],
+        "SRV-103": ["DAN-SWT-037", "DAN-CND-054", "DAN-CND-055"],
+        "SRV-104": ["DAN-SWT-002", "DAN-CND-054", "DAN-CND-056"],
+        "SRV-105": ["DAN-SWT-001", "DAN-CBL-044", "DAN-CND-046"],
+        "SRV-201": ["DAN-BRK-026", "DAN-BRK-029", "DAN-BRK-030", "DAN-BRK-031"],
+        "SRV-202": ["DAN-BRK-041", "DAN-CND-054", "DAN-CND-074"],
+        "SRV-203": ["DAN-SPL-061", "DAN-SWT-005", "DAN-BRK-028"],
+        "SRV-204": ["DAN-SWT-037", "DAN-BRK-043", "DAN-BRK-038"],
+        "SRV-205": ["DAN-BRK-023", "DAN-BRK-024", "DAN-BRK-041", "DAN-BRK-038"],
+        "SRV-301": ["DAN-CBL-044", "DAN-CBL-045", "DAN-CND-062", "DAN-BRK-023"],
+        "SRV-302": ["DAN-BRK-042", "DAN-CND-074", "DAN-CND-070"],
+        "SRV-303": ["DAN-BRK-025", "DAN-IND-034", "DAN-BRK-035"],
+        "SRV-304": ["DAN-BRK-038", "DAN-BRK-039", "DAN-CBL-051", "DAN-CND-070"],
+        "SRV-305": ["DAN-CBL-050", "DAN-BRK-028", "DAN-BRK-041", "DAN-CND-071"],
+        "SRV-401": ["DAN-BRK-032", "DAN-BRK-033", "DAN-CBL-052", "DAN-CND-064"],
+        "SRV-402": ["DAN-IND-034", "DAN-IND-022", "DAN-CND-069"],
+        "SRV-403": ["DAN-IND-034", "DAN-SWT-006", "DAN-TLS-080"],
+        "SRV-404": ["DAN-BRK-032", "DAN-BRK-039", "DAN-CND-070"],
+        "SRV-405": ["DAN-BRK-032", "DAN-BRK-033", "DAN-BRK-025"]
+      };
+
+      const state = {
+        regionId: "TIER_A",
+        distanceKm: 15,
+        tierFilter: 0,
+        serviceQuery: "",
+        catFilter: "",
+        brandFilter: "",
+        shopQuery: "",
+        sortMode: "SKU",
+        selectedServiceId: null,
+        modalServiceId: null,
+        darkMode: false,
+        cart: {}
+      };
+
+      const el = id => document.getElementById(id);
+      const kes = n => "KES " + Number(n).toLocaleString("en-KE");
+      const getRegion = () => REGIONS.find(r => r.id === state.regionId) || REGIONS[0];
+      const calcLabour = (base, r) => Math.round((base * r.multiplier) / 50) * 50;
+      const calcMileage = (km, r) => (r.rateKm > 0 && km > r.freeKm) ? (km - r.freeKm) * r.rateKm : 0;
+
+      function showToast(msg) {
+        const t = el("toast");
+        t.textContent = msg;
+        t.classList.add("show");
+        clearTimeout(showToast._timer);
+        showToast._timer = setTimeout(() => t.classList.remove("show"), 2200);
+      }
+
+      function renderRegions() {
+        const r = getRegion();
+        const wrap = el("regionOptions");
+        wrap.replaceChildren();
+        REGIONS.forEach(opt => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "tier-opt" + (opt.id === r.id ? " active" : "");
+          const left = document.createElement("div");
+          const st = document.createElement("strong");
+          st.textContent = opt.shortName;
+          const sm = document.createElement("small");
+          sm.textContent = opt.hubs;
+          left.append(st, sm);
+          const right = document.createElement("span");
+          right.className = "tier-rate";
+          right.textContent = opt.multiplier + "× · " + kes(opt.callOut);
+          btn.append(left, right);
+          btn.addEventListener("click", () => {
+            state.regionId = opt.id;
+            renderAll();
+            showToast("Region set to " + opt.shortName);
+          });
+          wrap.append(btn);
+        });
+        el("heroMultiplier").textContent = r.multiplier + "×";
+        el("heroRegionLabel").textContent = r.shortName;
+        el("drawerRegionText").textContent = r.shortName + " (" + r.multiplier + "×)";
+        const distBox = el("distanceBox");
+        if (r.id === "TIER_C") {
+          distBox.classList.add("visible");
+          el("distanceValue").textContent = state.distanceKm + " km";
+          const m = calcMileage(state.distanceKm, r);
+          el("mileageValue").textContent = m === 0 ? "Free zone (≤10 km)" : "+" + kes(m);
+        } else {
+          distBox.classList.remove("visible");
+        }
+      }
+
+      function renderTierChips() {
+        const wrap = el("tierChips");
+        wrap.replaceChildren();
+        [{ level: 0, short: "All (" + SERVICES.length + ")" }].concat(TIERS).forEach(t => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "chip" + (state.tierFilter === t.level ? " active" : "");
+          btn.textContent = t.short;
+          btn.addEventListener("click", () => {
+            state.tierFilter = t.level;
+            renderTierChips();
+            renderServices();
+          });
+          wrap.append(btn);
+        });
+      }
+
+      function isAndroidWebView() {
+        return /; wv\)/i.test(navigator.userAgent || "");
+      }
+
+      function applyTheme(isDark, persist) {
+        state.darkMode = Boolean(isDark);
+        if (state.darkMode) document.documentElement.setAttribute("data-theme", "dark");
+        else document.documentElement.removeAttribute("data-theme");
+        const btn = el("themeToggleBtn");
+        if (btn) btn.textContent = state.darkMode ? "Light" : "Dark";
+        if (persist) {
+          try { localStorage.setItem("dantech_theme", state.darkMode ? "dark" : "light"); } catch (_) {}
+        }
+      }
+
+      function getFilteredShopList() {
+        const q = state.shopQuery.trim().toLowerCase();
+        const list = SKUS.filter(p => {
+          if (state.catFilter && p.cat !== state.catFilter) return false;
+          if (state.brandFilter && p.brand !== state.brandFilter) return false;
+          if (!q) return true;
+          return p.name.toLowerCase().includes(q) || p.id.toLowerCase().includes(q) ||
+                 p.brand.toLowerCase().includes(q) || p.rating.toLowerCase().includes(q);
+        });
+        if (state.sortMode === "PRICE_ASC") list.sort((a, b) => a.price - b.price);
+        else if (state.sortMode === "PRICE_DESC") list.sort((a, b) => b.price - a.price);
+        else if (state.sortMode === "BRAND") list.sort((a, b) => a.brand.localeCompare(b.brand) || a.id.localeCompare(b.id));
+        else list.sort((a, b) => a.id.localeCompare(b.id));
+        return list;
+      }
+
+      function triggerDownload(filename, content, mimeType) {
+        if (isAndroidWebView()) {
+          showToast("Downloads work best in a web browser — use Copy or Email here");
+          return false;
+        }
+        try {
+          const blob = new Blob([content], { type: mimeType });
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement("a");
+          a.href = url;
+          a.download = filename;
+          document.body.appendChild(a);
+          a.click();
+          document.body.removeChild(a);
+          setTimeout(() => URL.revokeObjectURL(url), 1000);
+          return true;
+        } catch (_) {
+          showToast("Download unavailable on this device");
+          return false;
+        }
+      }
+
+      function csvEscape(v) {
+        const s = String(v == null ? "" : v);
+        return /[",\n\r]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s;
+      }
+
+      function exportShopCsv() {
+        const list = getFilteredShopList();
+        const rows = [["SKU", "Category", "Brand", "Item Name", "Rating", "Unit", "Price (KES)"]];
+        list.forEach(p => {
+          const catObj = CATEGORIES.find(c => c.code === p.cat);
+          rows.push([p.id, catObj ? catObj.name : p.cat, p.brand, p.name, p.rating, p.unit, p.price]);
+        });
+        const csv = rows.map(r => r.map(csvEscape).join(",")).join("\n");
+        const name = "dantech-price-list-" + (state.catFilter || "all").toLowerCase() + ".csv";
+        if (triggerDownload(name, csv, "text/csv;charset=utf-8;")) {
+          showToast("Downloaded " + list.length + " SKUs to CSV");
+        }
+      }
+
+      function renderServices() {
+        const r = getRegion();
+        const q = state.serviceQuery.trim().toLowerCase();
+        const list = SERVICES.filter(s => {
+          if (state.tierFilter && s.tier !== state.tierFilter) return false;
+          if (!q) return true;
+          return s.title.toLowerCase().includes(q) || s.summary.toLowerCase().includes(q) || s.id.toLowerCase().includes(q);
+        });
+        const grid = el("servicesGrid");
+        grid.replaceChildren();
+        if (list.length === 0) {
+          const empty = document.createElement("div");
+          empty.className = "empty-state";
+          const st = document.createElement("strong");
+          st.textContent = "No matching repair services";
+          const p = document.createElement("p");
+          p.textContent = "Try clearing your search or selecting 'All (20)' tiers.";
+          empty.append(st, p);
+          grid.append(empty);
+          return;
+        }
+        list.forEach(s => {
+          const labour = calcLabour(s.baseLabour, r);
+          const mileage = calcMileage(state.distanceKm, r);
+          const total = labour + r.callOut + mileage;
+          const isSel = state.selectedServiceId === s.id;
+          const card = document.createElement("article");
+          card.className = "card service-card accent-t" + s.tier + (isSel ? " selected" : "");
+          card.addEventListener("click", () => openServiceModal(s.id));
+
+          const top = document.createElement("div");
+          const meta = document.createElement("div");
+          meta.className = "meta-row";
+          const badge = document.createElement("span");
+          badge.className = "badge t" + s.tier;
+          badge.textContent = TIERS[s.tier - 1].short;
+          const tm = document.createElement("span");
+          tm.textContent = s.time;
+          meta.append(badge, tm);
+
+          const h3 = document.createElement("h3");
+          h3.style.marginTop = "8px";
+          h3.textContent = s.title;
+          const p = document.createElement("p");
+          p.style.marginTop = "4px";
+          p.textContent = s.summary;
+          const hint = document.createElement("span");
+          hint.className = "card-hint";
+          hint.textContent = "Tap for breakdown & recommended parts →";
+          top.append(meta, h3, p, hint);
+
+          const bottom = document.createElement("div");
+          bottom.className = "price-row";
+          const prWrap = document.createElement("div");
+          const pr = document.createElement("div");
+          pr.className = "price";
+          pr.textContent = kes(total);
+          const sub = document.createElement("div");
+          sub.style.fontSize = "0.73rem";
+          sub.style.color = "var(--muted)";
+          sub.textContent = "Labour " + kes(labour) + " + Call-out";
+          prWrap.append(pr, sub);
+
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = isSel ? "btn btn-gold btn-sm" : "btn btn-primary btn-sm";
+          btn.textContent = isSel ? "Selected ✓" : "Add to Quote";
+          btn.addEventListener("click", e => {
+            e.stopPropagation();
+            state.selectedServiceId = isSel ? null : s.id;
+            renderServices();
+            renderQuoteSummary();
+            showToast(isSel ? "Removed service from quote" : "Added " + s.title);
+          });
+          bottom.append(prWrap, btn);
+
+          card.append(top, bottom);
+          grid.append(card);
+        });
+      }
+
+      function renderServiceModal() {
+        const s = SERVICES.find(x => x.id === state.modalServiceId);
+        if (!s) return;
+        const r = getRegion();
+        const t = TIERS[s.tier - 1];
+        const labour = calcLabour(s.baseLabour, r);
+        const mileage = calcMileage(state.distanceKm, r);
+        const total = labour + r.callOut + mileage;
+        const isSel = state.selectedServiceId === s.id;
+
+        const badge = el("modalTierBadge");
+        badge.className = "badge t" + s.tier;
+        badge.textContent = t.short;
+        el("modalServiceTitle").textContent = s.title;
+        el("modalServiceMeta").textContent = s.id + " · Estimated Duration: " + s.time + " · " + r.shortName;
+        el("modalServiceSummary").textContent = s.summary;
+        el("modalSurveyNote").style.display = t.survey ? "block" : "none";
+
+        const bd = el("modalBreakdown");
+        bd.replaceChildren();
+        const addLine = (label, value) => {
+          const row = document.createElement("div");
+          row.className = "breakdown-line";
+          const l = document.createElement("span");
+          l.textContent = label;
+          const v = document.createElement("strong");
+          v.textContent = value;
+          row.append(l, v);
+          bd.append(row);
+        };
+        addLine("Base Labour Rate", kes(s.baseLabour));
+        addLine("Regional Multiplier (" + r.shortName + ")", r.multiplier + "×");
+        addLine("Adjusted Labour (rounded to 50)", kes(labour));
+        addLine("Call-Out & Inspection", kes(r.callOut));
+        if (mileage > 0) addLine("Upcountry Mileage (" + state.distanceKm + " km)", kes(mileage));
+        const totRow = document.createElement("div");
+        totRow.className = "breakdown-total";
+        const tl = document.createElement("span");
+        tl.textContent = "Estimated Service Total";
+        const tv = document.createElement("span");
+        tv.textContent = kes(total);
+        totRow.append(tl, tv);
+        bd.append(totRow);
+
+        const recWrap = el("modalRecParts");
+        recWrap.replaceChildren();
+        const recIds = SERVICE_PARTS[s.id] || [];
+        recIds.forEach(pid => {
+          const sku = SKUS.find(p => p.id === pid);
+          if (!sku) return;
+          const qty = state.cart[sku.id] || 0;
+          const row = document.createElement("div");
+          row.className = "rec-row";
+          const info = document.createElement("div");
+          const nm = document.createElement("strong");
+          nm.style.fontSize = "0.86rem";
+          nm.textContent = sku.name;
+          const sub = document.createElement("div");
+          sub.style.fontSize = "0.75rem";
+          sub.style.color = "var(--muted)";
+          sub.textContent = sku.id + " · " + sku.brand + " · " + kes(sku.price);
+          info.append(nm, sub);
+          const act = document.createElement("button");
+          act.type = "button";
+          act.className = qty > 0 ? "btn btn-gold btn-sm" : "btn btn-primary btn-sm";
+          act.textContent = qty > 0 ? "+1 (" + qty + ")" : "+ Add";
+          act.addEventListener("click", () => {
+            state.cart[sku.id] = qty + 1;
+            renderShop();
+            renderQuoteSummary();
+            renderServiceModal();
+            showToast("Added " + sku.name);
+          });
+          row.append(info, act);
+          recWrap.append(row);
+        });
+
+        const selBtn = el("modalSelectBtn");
+        selBtn.className = isSel ? "btn btn-gold" : "btn btn-primary";
+        selBtn.textContent = isSel ? "Remove from Quote" : "Add Service to Quote";
+      }
+
+      function openServiceModal(id) {
+        state.modalServiceId = id;
+        renderServiceModal();
+        el("serviceModalBackdrop").classList.add("open");
+      }
+
+      function closeServiceModal() {
+        state.modalServiceId = null;
+        el("serviceModalBackdrop").classList.remove("open");
+      }
+
+      function renderBrands() {
+        const sel = el("brandFilter");
+        const brands = Array.from(new Set(
+          SKUS.filter(p => !state.catFilter || p.cat === state.catFilter).map(p => p.brand)
+        )).sort();
+        sel.replaceChildren();
+        const allOpt = document.createElement("option");
+        allOpt.value = "";
+        allOpt.textContent = "All Brands";
+        sel.append(allOpt);
+        brands.forEach(b => {
+          const opt = document.createElement("option");
+          opt.value = b;
+          opt.textContent = b;
+          if (state.brandFilter === b) opt.selected = true;
+          sel.append(opt);
+        });
+      }
+
+      function renderCategoryChips() {
+        const wrap = el("categoryChips");
+        wrap.replaceChildren();
+        [{ code: "", name: "All (" + SKUS.length + ")" }].concat(CATEGORIES).forEach(c => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "chip" + (state.catFilter === c.code ? " active" : "");
+          const count = c.code ? SKUS.filter(p => p.cat === c.code).length : SKUS.length;
+          btn.textContent = c.code ? c.name + " (" + count + ")" : c.name;
+          btn.addEventListener("click", () => {
+            state.catFilter = c.code;
+            state.brandFilter = "";
+            renderCategoryChips();
+            renderBrands();
+            renderShop();
+          });
+          wrap.append(btn);
+        });
+      }
+
+      function renderShop() {
+        const list = getFilteredShopList();
+        el("shopCountText").textContent = "Showing " + list.length + " of " + SKUS.length + " verified SKUs from the Dantech Electrical price list.";
+        const grid = el("shopGrid");
+        grid.replaceChildren();
+        if (list.length === 0) {
+          const empty = document.createElement("div");
+          empty.className = "empty-state";
+          const st = document.createElement("strong");
+          st.textContent = "No matching hardware parts";
+          const p = document.createElement("p");
+          p.textContent = "Try resetting filters or searching by SKU, brand, or rating.";
+          empty.append(st, p);
+          grid.append(empty);
+          return;
+        }
+        list.forEach(p => {
+          const qty = state.cart[p.id] || 0;
+          const card = document.createElement("article");
+          card.className = "card" + (qty > 0 ? " selected" : "");
+
+          const top = document.createElement("div");
+          const meta = document.createElement("div");
+          meta.className = "meta-row";
+          const code = document.createElement("span");
+          code.className = "sku-code";
+          code.textContent = p.id;
+          const br = document.createElement("span");
+          br.className = "badge";
+          br.textContent = p.brand;
+          meta.append(code, br);
+
+          const h3 = document.createElement("h3");
+          h3.style.marginTop = "8px";
+          h3.textContent = p.name;
+          const desc = document.createElement("p");
+          desc.style.marginTop = "4px";
+          desc.textContent = p.rating + " · Unit: " + p.unit;
+          top.append(meta, h3, desc);
+
+          const bottom = document.createElement("div");
+          bottom.className = "price-row";
+          const pr = document.createElement("div");
+          pr.className = "price";
+          pr.textContent = kes(p.price);
+
+          if (qty === 0) {
+            const addBtn = document.createElement("button");
+            addBtn.type = "button";
+            addBtn.className = "btn btn-primary btn-sm";
+            addBtn.textContent = "+ Add";
+            addBtn.addEventListener("click", () => {
+              state.cart[p.id] = 1;
+              renderShop();
+              renderQuoteSummary();
+              showToast("Added " + p.name);
+            });
+            bottom.append(pr, addBtn);
+          } else {
+            const step = document.createElement("div");
+            step.className = "qty-stepper";
+            const minus = document.createElement("button");
+            minus.type = "button";
+            minus.textContent = "−";
+            minus.addEventListener("click", () => {
+              if (qty <= 1) delete state.cart[p.id];
+              else state.cart[p.id] = qty - 1;
+              renderShop();
+              renderQuoteSummary();
+            });
+            const num = document.createElement("span");
+            num.textContent = String(qty);
+            const plus = document.createElement("button");
+            plus.type = "button";
+            plus.textContent = "+";
+            plus.addEventListener("click", () => {
+              state.cart[p.id] = qty + 1;
+              renderShop();
+              renderQuoteSummary();
+            });
+            step.append(minus, num, plus);
+            bottom.append(pr, step);
+          }
+
+          card.append(top, bottom);
+          grid.append(card);
+        });
+      }
+
+      function computeTotals() {
+        const r = getRegion();
+        const srv = SERVICES.find(s => s.id === state.selectedServiceId) || null;
+        const callOut = srv ? r.callOut : 0;
+        const mileage = srv ? calcMileage(state.distanceKm, r) : 0;
+        const labour = srv ? calcLabour(srv.baseLabour, r) : 0;
+        let parts = 0;
+        let partUnits = 0;
+        const items = [];
+        Object.keys(state.cart).forEach(id => {
+          const sku = SKUS.find(p => p.id === id);
+          if (sku) {
+            const qty = state.cart[id];
+            parts += sku.price * qty;
+            partUnits += qty;
+            items.push({ sku, qty, lineTotal: sku.price * qty });
+          }
+        });
+        return { r, srv, callOut, mileage, labour, parts, partUnits, items, grand: callOut + mileage + labour + parts };
+      }
+
+      function buildQuoteText() {
+        const t = computeTotals();
+        const name = el("clientName").value.trim();
+        const phone = el("clientPhone").value.trim();
+        const loc = el("siteLocation").value.trim();
+        const notes = el("faultNotes").value.trim();
+        const lines = [
+          "DANTECH ELECTRICAL — QUOTE ESTIMATE",
+          "Region: " + t.r.title + " (" + t.r.multiplier + "x labour)"
+        ];
+        if (name) lines.push("Client: " + name);
+        if (phone) lines.push("Phone: " + phone);
+        if (loc) lines.push("Site: " + loc);
+        lines.push("");
+        if (t.srv) {
+          lines.push("Service: " + t.srv.title);
+          lines.push("  Call-out: " + kes(t.callOut));
+          if (t.mileage > 0) lines.push("  Mileage (" + state.distanceKm + " km): " + kes(t.mileage));
+          lines.push("  Labour: " + kes(t.labour));
+          lines.push("");
+        }
+        if (t.items.length > 0) {
+          lines.push("Parts (" + t.partUnits + " pcs):");
+          t.items.forEach(i => lines.push("  - " + i.qty + "x " + i.sku.name + " (" + i.sku.id + "): " + kes(i.lineTotal)));
+          lines.push("  Parts Subtotal: " + kes(t.parts));
+          lines.push("");
+        }
+        if (notes) lines.push("Notes: " + notes, "");
+        lines.push("TOTAL ESTIMATE: " + kes(t.grand));
+        return lines.join("\n");
+      }
+
+      function buildPrintSheet() {
+        const t = computeTotals();
+        const sheet = el("printSheet");
+        sheet.replaceChildren();
+        const name = el("clientName").value.trim() || "Walk-in / Online Client";
+        const phone = el("clientPhone").value.trim() || "—";
+        const loc = el("siteLocation").value.trim() || "—";
+        const notes = el("faultNotes").value.trim();
+
+        const head = document.createElement("div");
+        head.className = "ps-head";
+        const left = document.createElement("div");
+        const h1 = document.createElement("h1");
+        h1.textContent = "DANTECH ELECTRICAL";
+        const sub = document.createElement("div");
+        sub.style.fontSize = "12px";
+        sub.textContent = "Certified Electrical Repairs, Upgrades & Hardware · dantuitoek@gmail.com";
+        left.append(h1, sub);
+        const right = document.createElement("div");
+        right.className = "ps-meta";
+        const docTitle = document.createElement("strong");
+        docTitle.textContent = "QUOTE ESTIMATE";
+        const dt = document.createElement("div");
+        dt.textContent = "Date: " + new Date().toLocaleDateString("en-KE");
+        const rg = document.createElement("div");
+        rg.textContent = t.r.title + " (" + t.r.multiplier + "×)";
+        right.append(docTitle, dt, rg);
+        head.append(left, right);
+
+        const clientBox = document.createElement("div");
+        clientBox.className = "ps-box";
+        const cl1 = document.createElement("div");
+        cl1.textContent = "Client: " + name + "   |   Phone: " + phone;
+        const cl2 = document.createElement("div");
+        cl2.textContent = "Site Location: " + loc;
+        clientBox.append(cl1, cl2);
+        if (notes) {
+          const cl3 = document.createElement("div");
+          cl3.style.marginTop = "4px";
+          cl3.textContent = "Notes: " + notes;
+          clientBox.append(cl3);
+        }
+
+        const table = document.createElement("table");
+        table.className = "ps-table";
+        const thead = document.createElement("thead");
+        const hr = document.createElement("tr");
+        ["Description", "Code / Type", "Qty", "Unit (KES)", "Amount (KES)"].forEach((col, i) => {
+          const th = document.createElement("th");
+          th.textContent = col;
+          if (i >= 2) th.className = "ps-right";
+          hr.append(th);
+        });
+        thead.append(hr);
+        const tbody = document.createElement("tbody");
+        const addRow = (desc, code, qty, unit, amt) => {
+          const tr = document.createElement("tr");
+          [desc, code, qty, unit, amt].forEach((val, i) => {
+            const td = document.createElement("td");
+            td.textContent = String(val);
+            if (i >= 2) td.className = "ps-right";
+            tr.append(td);
+          });
+          tbody.append(tr);
+        };
+        if (t.srv) {
+          addRow(t.srv.title + " (Labour)", t.srv.id, "1", kes(t.labour), kes(t.labour));
+          addRow("Call-Out & Inspection (" + t.r.shortName + ")", "FEE-CALL", "1", kes(t.callOut), kes(t.callOut));
+          if (t.mileage > 0) {
+            addRow("Upcountry Mileage (" + state.distanceKm + " km)", "FEE-MILE", "1", kes(t.mileage), kes(t.mileage));
+          }
+        }
+        t.items.forEach(i => {
+          addRow(i.sku.name, i.sku.id, String(i.qty), kes(i.sku.price), kes(i.lineTotal));
+        });
+        if (!t.srv && t.items.length === 0) {
+          addRow("No items selected yet", "—", "0", "KES 0", "KES 0");
+        }
+        table.append(thead, tbody);
+
+        const totals = document.createElement("div");
+        totals.className = "ps-totals";
+        const addTot = (label, val, grand) => {
+          const d = document.createElement("div");
+          if (grand) d.className = "ps-grand";
+          const s1 = document.createElement("span");
+          s1.textContent = label;
+          const s2 = document.createElement("span");
+          s2.textContent = val;
+          d.append(s1, s2);
+          totals.append(d);
+        };
+        addTot("Call-Out & Inspection:", kes(t.callOut));
+        if (t.mileage > 0) addTot("Mileage:", kes(t.mileage));
+        addTot("Labour:", kes(t.labour));
+        addTot("Parts Subtotal:", kes(t.parts));
+        addTot("TOTAL ESTIMATE:", kes(t.grand), true);
+
+        const foot = document.createElement("div");
+        foot.className = "ps-foot";
+        foot.textContent = "All prices in Kenyan Shillings (KES). Estimates for Tier 3 & Tier 4 projects are confirmed after an on-site technical load survey. Dispatch contact: dantuitoek@gmail.com";
+
+        sheet.append(head, clientBox, table, totals, foot);
+      }
+
+      function renderQuoteSummary() {
+        const t = computeTotals();
+        const badgeCount = t.partUnits + (t.srv ? 1 : 0);
+        el("navQuoteBadge").textContent = String(badgeCount);
+
+        const floatBar = el("floatingQuoteBar");
+        if (badgeCount > 0) {
+          floatBar.classList.add("visible");
+          el("floatTotal").textContent = kes(t.grand);
+          const partsLabel = t.partUnits === 1 ? "1 part" : t.partUnits + " parts";
+          el("floatMeta").textContent = (t.srv ? "1 service" + (t.partUnits > 0 ? " + " + partsLabel : "") : partsLabel) + " · " + t.r.shortName;
+        } else {
+          floatBar.classList.remove("visible");
+        }
+
+        const srvBox = el("drawerServiceSection");
+        srvBox.replaceChildren();
+        if (t.srv) {
+          const item = document.createElement("div");
+          item.className = "drawer-item";
+          const info = document.createElement("div");
+          const strong = document.createElement("strong");
+          strong.style.fontSize = "0.9rem";
+          strong.textContent = t.srv.title;
+          const sub = document.createElement("div");
+          sub.style.fontSize = "0.78rem";
+          sub.style.color = "var(--muted)";
+          sub.textContent = "Labour " + kes(t.labour) + " + Call-out " + kes(t.callOut);
+          info.append(strong, sub);
+          const rm = document.createElement("button");
+          rm.type = "button";
+          rm.className = "btn btn-outline btn-sm";
+          rm.textContent = "Remove";
+          rm.addEventListener("click", () => {
+            state.selectedServiceId = null;
+            renderServices();
+            renderQuoteSummary();
+          });
+          item.append(info, rm);
+          srvBox.append(item);
+        }
+
+        const partsBox = el("drawerPartsSection");
+        partsBox.replaceChildren();
+        if (t.items.length === 0 && !t.srv) {
+          const empty = document.createElement("p");
+          empty.style.fontSize = "0.88rem";
+          empty.style.color = "var(--muted)";
+          empty.textContent = "Your quote is empty. Select a repair service or add hardware parts from the catalog.";
+          partsBox.append(empty);
+        } else {
+          t.items.forEach(i => {
+            const row = document.createElement("div");
+            row.className = "drawer-item";
+            row.style.marginTop = "8px";
+            const info = document.createElement("div");
+            const st = document.createElement("strong");
+            st.style.fontSize = "0.86rem";
+            st.textContent = i.qty + "× " + i.sku.name;
+            const sub = document.createElement("div");
+            sub.style.fontSize = "0.76rem";
+            sub.style.color = "var(--muted)";
+            sub.textContent = i.sku.id + " · " + kes(i.lineTotal);
+            info.append(st, sub);
+            const rm = document.createElement("button");
+            rm.type = "button";
+            rm.className = "btn btn-outline btn-sm";
+            rm.textContent = "×";
+            rm.addEventListener("click", () => {
+              delete state.cart[i.sku.id];
+              renderShop();
+              renderQuoteSummary();
+            });
+            row.append(info, rm);
+            partsBox.append(row);
+          });
+        }
+
+        el("sumCallOut").textContent = kes(t.callOut);
+        el("sumMileageRow").style.display = t.mileage > 0 ? "flex" : "none";
+        el("sumMileage").textContent = kes(t.mileage);
+        el("sumLabour").textContent = kes(t.labour);
+        el("sumParts").textContent = kes(t.parts);
+        el("sumTotal").textContent = kes(t.grand);
+
+        const subject = encodeURIComponent("Dantech Electrical Quote (" + t.r.shortName + ")");
+        const body = encodeURIComponent(buildQuoteText());
+        el("emailQuoteBtn").href = "mailto:dantuitoek@gmail.com?subject=" + subject + "&body=" + body;
+      }
+
+      function setDrawerOpen(open) {
+        el("quoteDrawer").classList.toggle("open", open);
+        el("drawerBackdrop").classList.toggle("open", open);
+      }
+
+      function renderAll() {
+        renderRegions();
+        renderTierChips();
+        renderServices();
+        renderCategoryChips();
+        renderBrands();
+        renderShop();
+        renderQuoteSummary();
+      }
+
+      el("distanceSlider").addEventListener("input", e => {
+        state.distanceKm = Number(e.target.value);
+        renderRegions();
+        renderServices();
+        renderQuoteSummary();
+        if (state.modalServiceId) renderServiceModal();
+      });
+      el("serviceSearch").addEventListener("input", e => {
+        state.serviceQuery = e.target.value;
+        renderServices();
+      });
+      el("shopSearch").addEventListener("input", e => {
+        state.shopQuery = e.target.value;
+        renderShop();
+      });
+      el("brandFilter").addEventListener("change", e => {
+        state.brandFilter = e.target.value;
+        renderShop();
+      });
+      el("shopSort").addEventListener("change", e => {
+        state.sortMode = e.target.value;
+        renderShop();
+      });
+      el("resetShopBtn").addEventListener("click", () => {
+        state.catFilter = "";
+        state.brandFilter = "";
+        state.shopQuery = "";
+        state.sortMode = "SKU";
+        el("shopSearch").value = "";
+        el("shopSort").value = "SKU";
+        renderCategoryChips();
+        renderBrands();
+        renderShop();
+      });
+      el("exportCsvBtn").addEventListener("click", exportShopCsv);
+      el("themeToggleBtn").addEventListener("click", () => applyTheme(!state.darkMode, true));
+      el("openQuoteBtn").addEventListener("click", () => setDrawerOpen(true));
+      el("floatOpenBtn").addEventListener("click", () => setDrawerOpen(true));
+      el("closeQuoteBtn").addEventListener("click", () => setDrawerOpen(false));
+      el("drawerBackdrop").addEventListener("click", () => setDrawerOpen(false));
+      el("closeModalBtn").addEventListener("click", closeServiceModal);
+      el("modalCloseFootBtn").addEventListener("click", closeServiceModal);
+      el("serviceModalBackdrop").addEventListener("click", e => {
+        if (e.target === el("serviceModalBackdrop")) closeServiceModal();
+      });
+      el("modalSelectBtn").addEventListener("click", () => {
+        if (!state.modalServiceId) return;
+        const isSel = state.selectedServiceId === state.modalServiceId;
+        state.selectedServiceId = isSel ? null : state.modalServiceId;
+        renderServices();
+        renderQuoteSummary();
+        renderServiceModal();
+        showToast(isSel ? "Removed service from quote" : "Service added to quote");
+      });
+      document.addEventListener("keydown", e => {
+        if (e.key === "Escape") {
+          closeServiceModal();
+          setDrawerOpen(false);
+        }
+      });
+      ["clientName", "clientPhone", "siteLocation", "faultNotes"].forEach(id => {
+        el(id).addEventListener("input", renderQuoteSummary);
+      });
+      el("copyQuoteBtn").addEventListener("click", () => {
+        const text = buildQuoteText();
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(() => showToast("Itemized quote copied!")).catch(() => showToast("Ready to send via email"));
+        } else {
+          showToast("Tap 'Send Quote via Email' to share");
+        }
+      });
+      el("printQuoteBtn").addEventListener("click", () => {
+        if (isAndroidWebView() || typeof window.print !== "function") {
+          showToast("Print / Save PDF is available when opened in a browser");
+          return;
+        }
+        buildPrintSheet();
+        window.print();
+      });
+      el("downloadQuoteBtn").addEventListener("click", () => {
+        const text = buildQuoteText();
+        if (triggerDownload("dantech-quote.txt", text, "text/plain;charset=utf-8;")) {
+          showToast("Downloaded dantech-quote.txt");
+        }
+      });
+      el("clearQuoteBtn").addEventListener("click", () => {
+        state.selectedServiceId = null;
+        state.cart = {};
+        renderServices();
+        renderShop();
+        renderQuoteSummary();
+        if (state.modalServiceId) renderServiceModal();
+        showToast("Quote cleared");
+      });
+      el("yearNow").textContent = String(new Date().getFullYear());
+
+      try {
+        if (localStorage.getItem("dantech_theme") === "dark") applyTheme(true, false);
+      } catch (_) {}
+
+      renderAll();
+    })();
+  </script>
+</body>
+</html>

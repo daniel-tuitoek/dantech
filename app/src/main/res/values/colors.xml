@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="dantech_primary">#FF02E840</color>
+    <color name="dantech_navy">#FF041C0C</color>
+    <color name="dantech_gold">#FFF59905</color>
+    <color name="dantech_emerald">#FF008A26</color>
+    <color name="dantech_background">#FFF4FAF5</color>
+    <color name="black">#FF000000</color>
+    <color name="white">#FFFFFFFF</color>
+</resources>

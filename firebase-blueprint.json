@@ -1,0 +1,55 @@
+{
+  "databaseId": "ai-studio-android-dantech-016f0df7-a516-43f0-a20e-348511e74a14",
+  "projectId": "gen-lang-client-0319426937",
+  "collections": [
+    {
+      "path": "/admins/{uid}",
+      "description": "Server-managed allowlist of dispatch admin user IDs.",
+      "access": {
+        "get": "Authenticated user may check only their own admin marker document.",
+        "list": "Denied",
+        "write": "Denied (Console / Admin SDK only)"
+      }
+    },
+    {
+      "path": "/service_requests/{requestId}",
+      "description": "Online electrical service requests and parts quotes submitted by clients with live technician/admin responses.",
+      "fields": {
+        "userId": "string (required, immutable, matches request.auth.uid)",
+        "clientEmail": "string (required, immutable, matches request.auth.token.email)",
+        "orderRef": "string (required, immutable, 5..40 chars, e.g. DAN-ORD-4821)",
+        "clientName": "string (required, 1..120 chars)",
+        "clientPhone": "string (required, 6..30 chars)",
+        "siteLocation": "string (required, 2..240 chars)",
+        "regionTierId": "string (required, 1..40 chars)",
+        "regionLabel": "string (required, 1..80 chars)",
+        "distanceKm": "integer (required, 0..1000)",
+        "serviceId": "string (optional, <= 80 chars)",
+        "serviceTitle": "string (optional, <= 180 chars)",
+        "callOutFeeKes": "integer (required, 0..10000000)",
+        "mileageFeeKes": "integer (required, 0..10000000)",
+        "labourFeeKes": "integer (required, 0..50000000)",
+        "partsSubtotalKes": "integer (required, 0..100000000)",
+        "grandTotalKes": "integer (required, 0..150000000)",
+        "itemCount": "integer (required, 0..10000)",
+        "itemsSummary": "string (required, <= 1200 chars)",
+        "faultNotes": "string (required, <= 1500 chars)",
+        "status": "enum string (Pending Survey | Scheduled | Quoted | Dispatched | In Progress | Completed | Cancelled)",
+        "clientFollowUp": "string (required, <= 1000 chars, default '')",
+        "adminResponse": "string (required, <= 1500 chars, default '', admin-only update)",
+        "technicianName": "string (required, <= 120 chars, default '', admin-only update)",
+        "scheduledWindow": "string (required, <= 120 chars, default '', admin-only update)",
+        "confirmedTotalKes": "integer (required, 0..150000000, default 0, admin-only update)",
+        "createdAt": "timestamp (required, immutable, <= request.time)",
+        "updatedAt": "timestamp (required, <= request.time, monotonic on update)",
+        "respondedAt": "timestamp (optional, admin-only update, <= request.time)"
+      },
+      "indexes": [
+        {
+          "fields": ["userId", "createdAt desc"],
+          "purpose": "Client request history sorted newest first"
+        }
+      ]
+    }
+  ]
+}

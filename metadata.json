@@ -1,0 +1,8 @@
+{
+  "name": "Remix Dantech",
+  "description": "Electrical repair and upgrade service booking with Kenyan regional labour pricing and a  10000-SKU electrical parts shop.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
